@@ -522,6 +522,8 @@ class RlDriverPPOEnv:
             for ppo_epoch in range(ppo_epochs):
                 indices = tf.random.shuffle(tf.range(n))
 
+                print(ppo_epoch)
+
                 for start in range(0, n, minibatch_size):
                     idx = indices[start:start + minibatch_size]
 
