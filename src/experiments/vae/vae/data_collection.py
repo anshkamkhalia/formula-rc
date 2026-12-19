@@ -19,8 +19,8 @@ def on_release(key):
 listener = keyboard.Listener(on_press=on_press, on_release=on_release)
 listener.start()
 
-STEER_AMOUNT = 0.6
-THROTTLE_AMOUNT = 0.3
+STEER_AMOUNT = 0.65
+THROTTLE_AMOUNT = 0.2
 
 def get_teleop():
     steering = 0.0
@@ -44,24 +44,27 @@ conf = {
     "exe_path": "remote",
     "port": 9091,
     "cam_resolution": (160, 120, 3),
-        "cam_config": {
+    "cam_config": {
+        # intrinsics (unchanged)
         "img_w": 160,
         "img_h": 120,
         "img_d": 3,
         "img_enc": "JPG",
-        "fov": 63, # vertical fov matches ssd camera
-        "fish_eye_x": 0.0,
-        "fish_eye_y": 0.0,
-        "offset_x": 0.0,
-        "offset_y": 0.0,
-        "offset_z": 0.0,
-        "rot_x": 0.0,
+        "fov": 63,
+
+        # extrinsics
+        "offset_x": 0.001, 
+        "offset_y": 1.3,   
+        "offset_z": -0.55, 
+        "rot_x": 30.0,     
+        "rot_y": 0.001,    
+        "rot_z": 0.001,    
     },
-    "max_cte": 10.0,
+    "max_cte": 5.0,
 
     # car appearance
-    "body_style": "f1", 
-    "body_rgb": (71, 71, 71),      
+    "body_style": "f1",
+    "body_rgb": (71, 71, 71),
     "car_name": "rl_driver",
     "font_size": 50,
 }
@@ -70,8 +73,8 @@ conf = {
 OPEN_DONKEY_CMD = ["open", "-a", "donkey_sim"]
 KILL_DONKEY_CMD = ["killall", "donkey_sim"]
 
-tracks = ["donkey-generated-track-v0", "donkey-warehouse-v0", "donkey-minimonaco-track-v0", "donkey-mountain-track-v0"]
-n_laps_per_track = 5
+tracks = ["donkey-generated-track-v0"]
+n_laps_per_track = 1
 
 for track in tracks:
 
@@ -100,4 +103,4 @@ for track in tracks:
     print(f"writing out {len(data)} images")
     for idx in range(len(data)):
         img = cv.cvtColor(data[idx], cv.COLOR_RGB2BGR)
-        cv.imwrite(f"lane_seg_data/sim/{uuid.uuid1()}.png", img)
+        cv.imwrite(f"vae_data/sim/{uuid.uuid1()}.png", img)

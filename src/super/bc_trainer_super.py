@@ -8,12 +8,12 @@ import time
 import gymnasium as gym
 import gym_donkeycar
 import matplotlib.pyplot as plt
-
 import sys
 
 class BCTrainerSuper:
 
     def __init__(self, input_shape=None, model=None):
+                
 
         self.driver = model # trainer passes it in, allows for loading previous models easily
         self.optimizer = tf.keras.optimizers.Adam(2e-4) # optimizer
@@ -26,14 +26,13 @@ class BCTrainerSuper:
         self.eval_history = [] # for plotting
         self.update_history = [] # also for plotting
         self.log_dir = "training_logs/bc"
-        self.max_cte = 4
+        self.max_cte = 5.0
         self.n_timesteps = 6
         self.max_speed = 6.0
         self.prev_laps = 0
         self.slow_speed = 1.0
 
-        self.save_this_model = False
-        self.best_eval_stats = (float("inf"), float("inf"))
+        self.best_laps = -1
 
         self.img_shape = (120, 160, 3)
         self.lap_times = []
@@ -42,25 +41,32 @@ class BCTrainerSuper:
         self.frame_buffer = deque(maxlen=self.n_timesteps)
         self.speed_buffer = deque(maxlen=self.n_timesteps)
 
-        # configs
+        # conf stays the same
         self.conf = {
             "exe_path": "remote",
             "port": 9091,
             "cam_resolution": (160, 120, 3),
             "cam_config": {
+                # intrinsics (unchanged)
                 "img_w": 160,
                 "img_h": 120,
                 "img_d": 3,
                 "img_enc": "JPG",
-                "fov": 63, # vertical fov matches ssd camera
+                "fov": 63,
+
+                # extrinsics
+                "offset_x": 0.001,
+                "offset_y": 1.3,
+                "offset_z": -0.55,
+                "rot_x": 30.0,    
+                "rot_y": 0.001,   
+                "rot_z": 0.001,   
             },
             "max_cte": self.max_cte,
-            "throttle_min": 0.0, # removing braking temporarily
-            "throttle_max": 1.0, 
 
             # car appearance
-            "body_style": "f1", 
-            "body_rgb": (71, 71, 71),      
+            "body_style": "f1",
+            "body_rgb": (71, 71, 71),
             "car_name": "rl_driver",
             "font_size": 50,
         }
@@ -92,12 +98,12 @@ class BCTrainerSuper:
             ax.plot(epochs, vals, marker="o", markersize=3)
             ax.set_xlabel("epoch")
             ax.set_ylabel(label)
-            ax.set_title(f"PPO eval {label} ({method})")
+            ax.set_title(f"BC eval {label} ({method})")
             ax.grid(alpha=0.3)
             if key == "crash_rate":
                 ax.set_ylim(-0.05, 1.05)
             fig.tight_layout()
-            fig.savefig(os.path.join(self.log_dir, f"{method}_ppo_{key}.png"), dpi=120)
+            fig.savefig(os.path.join(self.log_dir, f"{method}_bc_{key}.png"), dpi=120)
             plt.close(fig)
 
     def plot_update_stats(self, stats, epoch, method):
@@ -223,6 +229,7 @@ class BCTrainerSuper:
         self.restart_episode()
 
         for _ in range(episodes_per_track):
+            self.restart_episode()
             env = self.env
             prev_laps, ep_return, ep_ctes = None, 0.0, []
             ep_throttles = []
@@ -235,11 +242,12 @@ class BCTrainerSuper:
                     tf.convert_to_tensor([speeds], dtype=tf.float32)],
                     training=False,
                 )
-                # steer = float(tf.math.tanh(steer_mu))
-                # throttle = float(tf.math.sigmoid(throttle_mu)) # temporary switch to just coasting
 
                 steer = float(steer_mu[0, 0])
                 throttle = float(throttle_mu[0, 0])
+
+                steer = float(np.clip(steer, -1.0, 1.0))
+                throttle = float(np.clip(throttle, 0.0, 1.0))
 
                 obs, _, terminated, truncated, info = env.step([steer, throttle])
                 ep_throttles.append(throttle)
@@ -279,11 +287,8 @@ class BCTrainerSuper:
             "lap_time": float(np.mean(lap_times)) if lap_times else 60.0,
             "cte": float(np.mean(ctes)),
             "return": float(np.mean(ep_returns)),
+            "laps": successful_laps,
         }
-
-        if out["crash_rate"] <= self.best_eval_stats[0] and out["lap_time"] <= self.best_eval_stats[1]: # check crash rate and lap time
-            self.save_this_model = True # save this is the best model so far
-            self.best_eval_stats = (out["crash_rate"], out["lap_time"]) # update
 
         self.plot_throttle(throttle_history, epoch, method)
 
@@ -364,8 +369,8 @@ class BCTrainerSuper:
             self.plot_eval(epoch, metrics, method)
             self.plot_update_stats(stats=stats, epoch=epoch, method=method)
 
-            if self.save_this_model:
+            if metrics["laps"] > self.best_laps:
+                self.best_laps = metrics["laps"]
                 self.driver.save_weights("checkpoints/best_bc_raw_frame.weights.h5", overwrite=True)
-                self.save_this_model = False
 
             self.driver.save_weights("checkpoints/latest_bc_raw_frame.weights.h5", overwrite=True)

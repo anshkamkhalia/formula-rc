@@ -1,3 +1,5 @@
+# manual
+
 import os
 import time
 import uuid
@@ -10,7 +12,7 @@ from pynput import keyboard
 OUT_DIR = "bc_data"
 N_STACK = 6
 SPEED_SCALE = 6.0
-N_LAPS_PER_TRACK = 3
+N_LAPS_PER_TRACK = 2
 DISCARD_ON_CRASH = 20
 
 TRACKS = ["donkey-generated-track-v0"]
@@ -20,12 +22,24 @@ conf = {
     "port": 9091,
     "cam_resolution": (160, 120, 3),
     "cam_config": {
-        "img_w": 160, "img_h": 120, "img_d": 3, "img_enc": "JPG",
+        # intrinsics (unchanged)
+        "img_w": 160,
+        "img_h": 120,
+        "img_d": 3,
+        "img_enc": "JPG",
         "fov": 63,
+
+        # extrinsics
+        "offset_x": 0.001,
+        "offset_y": 1.3,
+        "offset_z": -0.55,
+        "rot_x": 30.0,       
+        "rot_y": 0.001,      
+        "rot_z": 0.001,      
     },
     "max_cte": 5.0,
-    "throttle_min": 0.0,
-    "throttle_max": 1.0,
+
+    # car appearance
     "body_style": "f1",
     "body_rgb": (71, 71, 71),
     "car_name": "rl_driver",
@@ -33,7 +47,7 @@ conf = {
 }
 
 MAX_STEER = 1.0
-STEER_RATE = 3.0
+STEER_RATE = 2.8
 COUNTER_RATE = 6.0
 CENTER_RATE = 4.0
 MAX_THROTTLE = 1.0

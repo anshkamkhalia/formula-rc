@@ -13,8 +13,8 @@ class BCTrainRawFrame(BCTrainerSuper):
 
 if __name__ == "__main__":
     model = build_rl_driver()
-    if os.path.exists("checkpoints/best_bc_raw_frame.keras"):
-        model.load_weights("checkpoints/best_bc_raw_frame.keras")
+    if os.path.exists("checkpoints/best_bc_raw_frame.weights.h5"):
+        model.load_weights("checkpoints/best_bc_raw_frame.weights.h5")
         print("loading weights")
     else:
         print("loading new")

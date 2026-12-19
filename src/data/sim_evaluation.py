@@ -7,10 +7,13 @@ from collections import deque
 import gym_donkeycar
 import gymnasium as gym
 from src.super.driver import build_rl_driver
+from src.data.OUNoise import OUSimulatedSmoothActuatorNoise
 
 class SimEvaluator:
 
     def __init__(self, input_rep, n_episodes, model, max_cte, timesteps, input_shape):
+
+        self.disturbance = OUSimulatedSmoothActuatorNoise()
         self.driver = model
         self.input_rep = input_rep
         self.n_episodes = n_episodes
@@ -30,17 +33,26 @@ class SimEvaluator:
             "port": 9091,
             "cam_resolution": (160, 120, 3),
             "cam_config": {
+                # intrinsics (unchanged)
                 "img_w": 160,
                 "img_h": 120,
                 "img_d": 3,
                 "img_enc": "JPG",
                 "fov": 63,
+
+                # extrinsics
+                "offset_x": 0.001, 
+                "offset_y": 1.3,   
+                "offset_z": -0.55, 
+                "rot_x": 30.0,     
+                "rot_y": 0.001,    
+                "rot_z": 0.001,    
             },
-            "max_cte": self.max_cte,
-            "throttle_min": 0.0,
-            "throttle_max": 1.0, 
-            "body_style": "f1", 
-            "body_rgb": (71, 71, 71),      
+            "max_cte": 5.0,
+
+            # car appearance
+            "body_style": "f1",
+            "body_rgb": (71, 71, 71),
             "car_name": "rl_driver",
             "font_size": 50,
         }
@@ -66,7 +78,7 @@ class SimEvaluator:
                 state = json.load(f)
             print(f"resuming from episode {state['episode']}\n")
             return state["episode"], state["n_crashes"], state["metrics"]
-        return 0, 0, {"lap_time": [], "crash_rate": [], "speed": []}
+        return 0, 0, {"lap_time": [], "laps_completed": [], "crashed": [], "speed": []}
 
     def save_state(self, episode, n_crashes, metrics):
         tmp_path = self.state_path + ".tmp"
@@ -126,9 +138,13 @@ class SimEvaluator:
             ax.legend()
             self._save(fig, "avg_lap_time.png")
 
+        crashed = np.array(metrics["crashed"], dtype=float)
+        attempts = np.array(metrics["laps_completed"]) + crashed
+        crash_rate = np.cumsum(crashed) / np.maximum(np.cumsum(attempts), 1)
+
         fig, ax = plt.subplots()
-        ax.plot(episodes, metrics["crash_rate"], marker="o")
-        ax.set_title(f"Crash Rate (final {metrics['crash_rate'][-1]:.2f})")
+        ax.plot(episodes, crash_rate, marker="o")
+        ax.set_title(f"Crash Rate per Lap (final {crash_rate[-1]:.3f})")
         ax.set_xlabel("episode")
         ax.set_ylabel("crash rate")
         ax.set_ylim(0, 1.05)
@@ -167,8 +183,17 @@ class SimEvaluator:
                 frame_tensor_input = tf.convert_to_tensor(np.concatenate(self.frame_buffer, axis=-1)[None], dtype=tf.float32)
                 speed_tensor_input = tf.convert_to_tensor(np.array(self.speed_buffer)[None], dtype=tf.float32)
                 steer, throttle = self._forward(frames=frame_tensor_input, speeds=speed_tensor_input) # returns as a list
-                action = [float(steer[0][0]), float(throttle[0][0])]
-                obs, _, terminated, truncated, info = self.env.step(action) # action
+                
+                offset = self.disturbance.step(dt=1 / 60)
+                steer = float(np.clip(steer + offset[0], -1.0, 1.0))
+                throttle = float(np.clip(throttle + offset[1], 0.0, 1.0))
+
+                # steer = float(np.clip(steer, -1.0, 1.0))
+                # throttle = float(np.clip(throttle, 0.0, 1.0))
+
+                # print(f"[{offset[0]}, {offset[1]}]")
+
+                obs, _, terminated, truncated, info = self.env.step([steer, throttle]) # action
                 obs = self.process_obs(obs) # process new obs
                 speed = float(abs(info["speed"])) / self.max_speed # get speed norm
                 self.frame_buffer.append(obs) # append
@@ -197,7 +222,8 @@ class SimEvaluator:
                 n_crashes += 1
 
             metrics["lap_time"].append(episode_metrics["lap_time"])
-            metrics["crash_rate"].append(n_crashes / (episode + 1))
+            metrics["laps_completed"].append(episode_metrics["laps_completed"])
+            metrics["crashed"].append(crashed)
             metrics["speed"].append(episode_metrics["speed"])
 
             # self.plot_metrics_per_episode(episode, episode_metrics)
@@ -220,7 +246,7 @@ if __name__ == "__main__":
         input_rep="raw_frame",
         n_episodes=20,
         model=model,
-        max_cte=4,
+        max_cte=5.0,
         timesteps=6,
         input_shape=(120,160,18),
     )

@@ -1,52 +1,44 @@
 import os
 import numpy as np
-import gc
 
 data_path = "bc_data"
-files = os.listdir(data_path)
+out_path = os.path.join(data_path, "merged.npz")
+tmp_path = out_path + ".tmp"
 
-# keys are frames, speeds, actions
+frames, speeds, actions = [], [], []
+inputs = []
 
-total_samples = 0
-
-merged_frames = []
-merged_speeds = []
-merged_actions = []
-
-for file in files:
-    if file == ".DS_Store":
+for file in sorted(os.listdir(data_path)):
+    if not file.endswith(".npz"):
         continue
-    with np.load(os.path.join(data_path, file)) as data:
-        for key in data.files:
-            arr = data[key]
-            if key == "frames":
-                arr_moved = np.moveaxis(arr, 1, 3)
-                arr_reshaped = arr_moved.reshape(arr.shape[0], 120, 160, 18)
-                merged_frames.append(arr_reshaped)
-                total_samples += arr.shape[0]
-            elif key == "speeds":
-                merged_speeds.append(arr)
-            else:
-                merged_actions.append(arr)
+    path = os.path.join(data_path, file)
+    with np.load(path) as d:
+        f = d["frames"]
+        n = f.shape[0]
+        if f.shape[1:] == (6, 120, 160, 3):
+            f = np.moveaxis(f, 1, 3).reshape(n, 120, 160, 18)
+        elif f.shape[1:] != (120, 160, 18):
+            raise ValueError(f"{file}: unexpected frames shape {f.shape}")
+        frames.append(f.astype(np.uint8))
+        speeds.append(d["speeds"].astype(np.float32))
+        actions.append(d["actions"].astype(np.float32))
+    inputs.append(path)
+    print(f"{file}: {n} samples")
 
-merged_frames = np.concatenate(merged_frames, axis=0, dtype=np.uint8)
-merged_speeds = np.concatenate(merged_speeds, axis=0)
-merged_actions = np.concatenate(merged_actions, axis=0)
+assert inputs, f"no npz files in {data_path}"
 
-print(merged_frames.shape)
-print(merged_speeds.shape)
-print(merged_actions.shape)
+frames = np.concatenate(frames)
+speeds = np.concatenate(speeds)
+actions = np.concatenate(actions)
+print(frames.shape, speeds.shape, actions.shape)
 
-arr_dict = {
-    "frames": merged_frames,
-    "speeds": merged_speeds,
-    "actions": merged_actions,
-}
+with open(tmp_path, "wb") as fh:
+    np.savez(fh, frames=frames, speeds=speeds, actions=actions)
+os.replace(tmp_path, out_path)
 
-for file in files:
-    os.remove(os.path.join(data_path, file))
 
-np.savez("bc_data/merged.npz", **arr_dict)
+for path in inputs:
+    if os.path.abspath(path) != os.path.abspath(out_path):
+        os.remove(path)
 
-gc.collect()
-
+print(f"wrote {frames.shape[0]} samples to {out_path}")
