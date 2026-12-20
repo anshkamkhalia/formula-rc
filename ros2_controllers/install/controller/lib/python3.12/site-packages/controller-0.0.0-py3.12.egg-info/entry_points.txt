@@ -1,0 +1,3 @@
+[console_scripts]
+listener = controller.test.listener:main
+talker = controller.test.talker:main

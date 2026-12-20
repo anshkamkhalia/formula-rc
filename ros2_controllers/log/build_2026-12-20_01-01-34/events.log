@@ -1,0 +1,60 @@
+[0.000000] (-) TimerEvent: {}
+[0.001255] (controller) JobQueued: {'identifier': 'controller', 'dependencies': OrderedDict()}
+[0.001603] (controller) JobStarted: {'identifier': 'controller'}
+[0.099238] (-) TimerEvent: {}
+[0.202116] (-) TimerEvent: {}
+[0.302913] (-) TimerEvent: {}
+[0.404758] (-) TimerEvent: {}
+[0.509015] (-) TimerEvent: {}
+[0.609756] (-) TimerEvent: {}
+[0.710193] (-) TimerEvent: {}
+[0.810551] (-) TimerEvent: {}
+[0.910851] (-) TimerEvent: {}
+[1.011189] (-) TimerEvent: {}
+[1.111532] (-) TimerEvent: {}
+[1.211866] (-) TimerEvent: {}
+[1.312190] (-) TimerEvent: {}
+[1.412519] (-) TimerEvent: {}
+[1.512860] (-) TimerEvent: {}
+[1.613280] (-) TimerEvent: {}
+[1.714279] (-) TimerEvent: {}
+[1.814708] (-) TimerEvent: {}
+[1.915110] (-) TimerEvent: {}
+[2.015451] (-) TimerEvent: {}
+[2.115870] (-) TimerEvent: {}
+[2.135711] (controller) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build', '--no-deps', 'symlink_data'], 'cwd': '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'anshkamkhalia', 'SSH_CLIENT': 'fe80::89d:562a:15:e068%wlan0 61711 22', 'XDG_SESSION_TYPE': 'tty', 'GIT_ASKPASS': '/home/anshkamkhalia/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/extensions/git/dist/askpass.sh', 'SHLVL': '2', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/lib/aarch64-linux-gnu:/opt/ros/jazzy/lib', 'BROWSER': '/home/anshkamkhalia/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/bin/helpers/browser.sh', 'HOME': '/home/anshkamkhalia', 'OLDPWD': '/home/anshkamkhalia/formula-rc', 'TERM_PROGRAM_VERSION': '1.147.0', 'VSCODE_IPC_HOOK_CLI': '/run/user/1000/vscode-ipc-f22b7c22-d72b-459c-8cf4-0b7d37548f39.sock', 'ROS_PYTHON_VERSION': '3', 'VSCODE_GIT_ASKPASS_MAIN': '/home/anshkamkhalia/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/extensions/git/dist/askpass-main.js', 'VSCODE_GIT_ASKPASS_NODE': '/home/anshkamkhalia/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/node', 'PYDEVD_DISABLE_FILE_VALIDATION': '1', 'BUNDLED_DEBUGPY_PATH': '/home/anshkamkhalia/.vscode-server/extensions/ms-python.debugpy-2026.6.0-linux-arm64/bundled/libs/debugpy', 'VSCODE_PYTHON_AUTOACTIVATE_GUARD': '1', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'anshkamkhalia', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm-256color', 'XDG_SESSION_ID': '9', 'PATH': '/home/anshkamkhalia/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/bin/remote-cli:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/anshkamkhalia/.vscode-server/extensions/ms-python.debugpy-2026.6.0-linux-arm64/bundled/scripts/noConfigScripts:/home/anshkamkhalia/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand:/home/anshkamkhalia/.vscode-server/cli/servers/Stable-8a14f0cc1b08d531eb83255ea3764ae22aa932b5/server/bin/copilot-shim', 'XDG_RUNTIME_DIR': '/run/user/1000', 'VSCODE_DEBUGPY_ADAPTER_ENDPOINTS': '/home/anshkamkhalia/.vscode-server/extensions/ms-python.debugpy-2026.6.0-linux-arm64/.noConfigDebugAdapterEndpoints/endpoint-fb683323a73781da.txt', 'LANG': 'C.UTF-8', 'PYTHONSTARTUP': '/home/anshkamkhalia/.vscode-server/data/User/workspaceStorage/cb7ee2a3430480b1199d9efb392e2e70/ms-python.python/pythonrc.py', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'VSCODE_GIT_IPC_HANDLE': '/run/user/1000/vscode-git-8d9bf92933.sock', 'TERM_PROGRAM': 'vscode', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'SHELL': '/bin/bash', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'PWD': '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller', 'COPILOT_DEBUG_NONCE': '7a69a7055b6dc78a9d0444c6c7d3f7fd', 'SSH_CONNECTION': 'fe80::89d:562a:15:e068%wlan0 61711 fe80::9afe:54ff:fead:a03d%wlan0 22', 'XDG_DATA_DIRS': '/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1'}), 'shell': False}
+[2.215960] (-) TimerEvent: {}
+[2.316350] (-) TimerEvent: {}
+[2.416714] (-) TimerEvent: {}
+[2.517182] (-) TimerEvent: {}
+[2.563868] (controller) StdoutLine: {'line': b'running develop\n'}
+[2.617290] (-) TimerEvent: {}
+[2.717653] (-) TimerEvent: {}
+[2.799562] (controller) StdoutLine: {'line': b'running egg_info\n'}
+[2.800093] (controller) StdoutLine: {'line': b'creating controller.egg-info\n'}
+[2.817762] (-) TimerEvent: {}
+[2.821673] (controller) StdoutLine: {'line': b'writing controller.egg-info/PKG-INFO\n'}
+[2.822192] (controller) StdoutLine: {'line': b'writing dependency_links to controller.egg-info/dependency_links.txt\n'}
+[2.822520] (controller) StdoutLine: {'line': b'writing entry points to controller.egg-info/entry_points.txt\n'}
+[2.822916] (controller) StdoutLine: {'line': b'writing requirements to controller.egg-info/requires.txt\n'}
+[2.823136] (controller) StdoutLine: {'line': b'writing top-level names to controller.egg-info/top_level.txt\n'}
+[2.823459] (controller) StdoutLine: {'line': b"writing manifest file 'controller.egg-info/SOURCES.txt'\n"}
+[2.870360] (controller) StdoutLine: {'line': b"reading manifest file 'controller.egg-info/SOURCES.txt'\n"}
+[2.871406] (controller) StdoutLine: {'line': b"writing manifest file 'controller.egg-info/SOURCES.txt'\n"}
+[2.895256] (controller) StdoutLine: {'line': b'running build_ext\n'}
+[2.895579] (controller) StdoutLine: {'line': b'Creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller.egg-link (link to .)\n'}
+[2.896524] (controller) StdoutLine: {'line': b'Installing listener script to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/controller\n'}
+[2.896916] (controller) StdoutLine: {'line': b'Installing talker script to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/controller\n'}
+[2.897265] (controller) StdoutLine: {'line': b'\n'}
+[2.897389] (controller) StdoutLine: {'line': b'Installed /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller\n'}
+[2.897585] (controller) StdoutLine: {'line': b'running symlink_data\n'}
+[2.897762] (controller) StdoutLine: {'line': b'creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index\n'}
+[2.897961] (controller) StdoutLine: {'line': b'creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index/resource_index\n'}
+[2.898093] (controller) StdoutLine: {'line': b'creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index/resource_index/packages\n'}
+[2.898266] (controller) StdoutLine: {'line': b'symbolically linking /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/resource/controller -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index/resource_index/packages\n'}
+[2.898469] (controller) StdoutLine: {'line': b'symbolically linking /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/package.xml -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller\n'}
+[2.917895] (-) TimerEvent: {}
+[3.004517] (controller) CommandEnded: {'returncode': 0}
+[3.017994] (-) TimerEvent: {}
+[3.021656] (controller) JobEnded: {'identifier': 'controller', 'rc': 0}
+[3.022848] (-) EventReactorShutdown: {}

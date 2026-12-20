@@ -1,0 +1,25 @@
+[2.135s] Invoking command in '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller': PYTHONPATH=/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build --no-deps symlink_data
+[2.562s] running develop
+[2.798s] running egg_info
+[2.798s] creating controller.egg-info
+[2.820s] writing controller.egg-info/PKG-INFO
+[2.820s] writing dependency_links to controller.egg-info/dependency_links.txt
+[2.821s] writing entry points to controller.egg-info/entry_points.txt
+[2.821s] writing requirements to controller.egg-info/requires.txt
+[2.821s] writing top-level names to controller.egg-info/top_level.txt
+[2.822s] writing manifest file 'controller.egg-info/SOURCES.txt'
+[2.869s] reading manifest file 'controller.egg-info/SOURCES.txt'
+[2.870s] writing manifest file 'controller.egg-info/SOURCES.txt'
+[2.894s] running build_ext
+[2.894s] Creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller.egg-link (link to .)
+[2.895s] Installing listener script to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/controller
+[2.895s] Installing talker script to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/controller
+[2.895s] 
+[2.896s] Installed /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller
+[2.896s] running symlink_data
+[2.896s] creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index
+[2.896s] creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index/resource_index
+[2.896s] creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index/resource_index/packages
+[2.896s] symbolically linking /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/resource/controller -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/ament_index/resource_index/packages
+[2.897s] symbolically linking /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/package.xml -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller
+[3.003s] Invoked command in '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller' returned '0': PYTHONPATH=/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build --no-deps symlink_data

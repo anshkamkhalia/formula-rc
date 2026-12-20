@@ -1,0 +1,111 @@
+[0.186s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.187s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=4, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0xffff89f0bb90>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff8a0e4080>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff8a0e4080>>, mixin_verb=('build',))
+[0.264s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.265s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.265s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.265s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.265s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.265s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.265s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/anshkamkhalia/formula-rc/ros2_controllers'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.319s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.319s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.320s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.320s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.320s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.320s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.320s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.320s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extensions ['ignore', 'ignore_ament_install']
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extension 'ignore'
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extension 'ignore_ament_install'
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extensions ['colcon_pkg']
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extension 'colcon_pkg'
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extensions ['colcon_meta']
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extension 'colcon_meta'
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extensions ['ros']
+[0.321s] Level 1:colcon.colcon_core.package_identification:_identify(controller) by extension 'ros'
+[0.327s] DEBUG:colcon.colcon_core.package_identification:Package 'controller' with type 'ros.ament_python' and name 'controller'
+[0.327s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.327s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.368s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.368s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.373s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 1 installed packages in /home/anshkamkhalia/formula-rc/ros2_controllers/install
+[0.375s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 197 installed packages in /opt/ros/jazzy
+[0.376s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'cmake_args' from command line to 'None'
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'cmake_target' from command line to 'None'
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'cmake_clean_cache' from command line to 'False'
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'cmake_clean_first' from command line to 'False'
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'cmake_force_configure' from command line to 'False'
+[0.433s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'ament_cmake_args' from command line to 'None'
+[0.434s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'catkin_cmake_args' from command line to 'None'
+[0.434s] Level 5:colcon.colcon_core.verb:set package 'controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.434s] DEBUG:colcon.colcon_core.verb:Building package 'controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller', 'merge_install': False, 'path': '/home/anshkamkhalia/formula-rc/ros2_controllers/controller', 'symlink_install': False, 'test_result_base': None}
+[0.434s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.436s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.436s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/anshkamkhalia/formula-rc/ros2_controllers/controller' with build type 'ament_python'
+[0.436s] Level 1:colcon.colcon_core.shell:create_environment_hook('controller', 'ament_prefix_path')
+[0.441s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.441s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/hook/ament_prefix_path.ps1'
+[0.442s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/hook/ament_prefix_path.dsv'
+[0.445s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/hook/ament_prefix_path.sh'
+[0.446s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.446s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.049s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/anshkamkhalia/formula-rc/ros2_controllers/controller'
+[1.049s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.049s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.899s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: install_egg_info, build_clib, clean, easy_install, egg_info, bdist, build, bdist_egg, dist_info, setopt, update_catalog, alias, symlink_data, upload, test, build_scripts, build_ext, upload_docs, install_headers, bdist_dumb, saveopts, install, develop, compile_catalog, build_py, install_data, rotate, check, extract_messages, install_scripts, init_catalog, editable_wheel, register, install_lib, sdist, bdist_rpm
+[1.903s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anshkamkhalia/formula-rc/ros2_controllers/controller': PYTHONPATH=/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/controller build --build-base /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build install --record /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/install.log --install-scripts $base/lib/controller --single-version-externally-managed install_data
+[2.626s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anshkamkhalia/formula-rc/ros2_controllers/controller' returned '0': PYTHONPATH=/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/controller build --build-base /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build install --record /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/install.log --install-scripts $base/lib/controller --single-version-externally-managed install_data
+[2.629s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller' for CMake module files
+[2.630s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller' for CMake config files
+[2.631s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib'
+[2.631s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/bin'
+[2.631s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/pkgconfig/controller.pc'
+[2.631s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages'
+[2.632s] Level 1:colcon.colcon_core.shell:create_environment_hook('controller', 'pythonpath')
+[2.632s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/hook/pythonpath.ps1'
+[2.633s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/hook/pythonpath.dsv'
+[2.637s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/hook/pythonpath.sh'
+[2.638s] Level 1:colcon.colcon_core.environment:checking '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/bin'
+[2.638s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(controller)
+[2.638s] INFO:colcon.colcon_core.shell:Creating package script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/package.ps1'
+[2.640s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/package.dsv'
+[2.640s] INFO:colcon.colcon_core.shell:Creating package script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/package.sh'
+[2.642s] INFO:colcon.colcon_core.shell:Creating package script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/package.bash'
+[2.642s] INFO:colcon.colcon_core.shell:Creating package script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/controller/package.zsh'
+[2.643s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/share/colcon-core/packages/controller)
+[2.644s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[2.645s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[2.645s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[2.645s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[2.645s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[2.646s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/local_setup.ps1'
+[2.647s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/anshkamkhalia/formula-rc/ros2_controllers/install/_local_setup_util_ps1.py'
+[2.649s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/setup.ps1'
+[2.650s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/local_setup.sh'
+[2.651s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/anshkamkhalia/formula-rc/ros2_controllers/install/_local_setup_util_sh.py'
+[2.652s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/setup.sh'
+[2.653s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/local_setup.bash'
+[2.654s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/setup.bash'
+[2.655s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/local_setup.zsh'
+[2.656s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anshkamkhalia/formula-rc/ros2_controllers/install/setup.zsh'

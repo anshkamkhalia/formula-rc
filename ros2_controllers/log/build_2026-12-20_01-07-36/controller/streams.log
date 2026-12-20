@@ -1,0 +1,33 @@
+[1.464s] Invoking command in '/home/anshkamkhalia/formula-rc/ros2_controllers/controller': PYTHONPATH=/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/controller build --build-base /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build install --record /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/install.log --install-scripts $base/lib/controller --single-version-externally-managed install_data
+[1.808s] running egg_info
+[1.830s] writing ../build/controller/controller.egg-info/PKG-INFO
+[1.830s] writing dependency_links to ../build/controller/controller.egg-info/dependency_links.txt
+[1.833s] writing entry points to ../build/controller/controller.egg-info/entry_points.txt
+[1.833s] writing requirements to ../build/controller/controller.egg-info/requires.txt
+[1.834s] writing top-level names to ../build/controller/controller.egg-info/top_level.txt
+[1.882s] reading manifest file '../build/controller/controller.egg-info/SOURCES.txt'
+[1.883s] writing manifest file '../build/controller/controller.egg-info/SOURCES.txt'
+[1.883s] running build
+[1.883s] running build_py
+[1.883s] creating /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test
+[1.884s] copying controller/test/__init__.py -> /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test
+[1.884s] copying controller/test/talker.py -> /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test
+[1.884s] copying controller/test/listener.py -> /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test
+[1.885s] running install
+[1.894s] running install_lib
+[1.917s] creating /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test
+[1.917s] copying /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test/__init__.py -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test
+[1.918s] copying /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test/talker.py -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test
+[1.918s] copying /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build/lib/controller/test/listener.py -> /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test
+[1.919s] byte-compiling /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test/__init__.py to __init__.cpython-312.pyc
+[1.919s] byte-compiling /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test/talker.py to talker.cpython-312.pyc
+[1.920s] byte-compiling /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller/test/listener.py to listener.cpython-312.pyc
+[1.920s] running install_data
+[1.921s] running install_egg_info
+[1.945s] removing '/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller-0.0.0-py3.12.egg-info' (and everything under it)
+[1.945s] Copying ../build/controller/controller.egg-info to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages/controller-0.0.0-py3.12.egg-info
+[1.947s] running install_scripts
+[2.104s] Installing listener script to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/controller
+[2.104s] Installing talker script to /home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/controller
+[2.107s] writing list of installed files to '/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/install.log'
+[2.187s] Invoked command in '/home/anshkamkhalia/formula-rc/ros2_controllers/controller' returned '0': PYTHONPATH=/home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anshkamkhalia/formula-rc/ros2_controllers/install/controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/controller build --build-base /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/build install --record /home/anshkamkhalia/formula-rc/ros2_controllers/build/controller/install.log --install-scripts $base/lib/controller --single-version-externally-managed install_data
