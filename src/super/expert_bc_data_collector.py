@@ -18,7 +18,7 @@ throttle_boosting_range = [0.055, 0.080] # new idea: throttle boosting
 
 steering_const = 0.0 # this is used to compensate for the extra throttle by making slightly sharper turns
 disturbance = OUSimulatedSmoothActuatorNoise()
-model_path = "checkpoints/best_bc_raw_frame.weights.h5"
+model_path = "checkpoints/teacher.weights.h5"
 output_dir = "bc_data"
 timesteps = 6
 frame_buffer = deque(maxlen=timesteps)

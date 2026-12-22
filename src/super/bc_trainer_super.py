@@ -1,7 +1,6 @@
 import tensorflow as tf
 import numpy as np
 import os
-from src.super.driver import build_rl_driver
 from collections import deque
 import subprocess
 import time
@@ -73,6 +72,7 @@ class BCTrainerSuper:
 
     def restart_episode(self):
         obs, info = self.env.reset()
+        obs = obs[None, :]
         first = self.process_obs(obs)
         first_speed = float(info.get("speed", 0.0))
         self.frame_buffer = deque([first] * self.n_timesteps, maxlen=self.n_timesteps)
@@ -148,11 +148,17 @@ class BCTrainerSuper:
         plt.close(fig)
 
     def pad_buffers(self, buffer):
-        buffer = list(buffer)
+        is_sequence = self.input_shape is not None and self.input_shape[0] == self.n_timesteps
+
+        buffer = [np.asarray(b, dtype=np.float32) for b in buffer]
         if len(buffer) == 0:
-            buffer = [np.zeros(self.img_shape, dtype=np.float32)]
+            empty_shape = self.input_shape[1:] if is_sequence else self.img_shape
+            buffer = [np.zeros(empty_shape, dtype=np.float32)]
         if len(buffer) < self.n_timesteps:
             buffer = [buffer[0]] * (self.n_timesteps - len(buffer)) + buffer
+
+        if is_sequence:
+            return np.stack(buffer, axis=0).reshape(self.input_shape)
         return np.concatenate(buffer, axis=-1)
 
     def get_speeds(self):
@@ -235,6 +241,9 @@ class BCTrainerSuper:
             ep_throttles = []
 
             for step in range(1, max_steps + 1):
+                for frame in self.frame_buffer:
+                    frame = np.array(frame)
+
                 state = self.pad_buffers(self.frame_buffer)
                 speeds = self.get_speeds()
                 steer_mu, _, throttle_mu, _, _ = self._forward(
@@ -251,7 +260,7 @@ class BCTrainerSuper:
 
                 obs, _, terminated, truncated, info = env.step([steer, throttle])
                 ep_throttles.append(throttle)
-                self.frame_buffer.append(self.process_obs(obs))
+                self.frame_buffer.append(self.process_obs(obs[None, :]))
                 self.speed_buffer.append(info["speed"])
 
                 r = self.reward(info, steps=step)
@@ -305,8 +314,11 @@ class BCTrainerSuper:
         data = np.load(f"{self.data_dir}/merged.npz")
         frames, speeds, actions = data["frames"], data["speeds"], data["actions"]
         for i in range(frames.shape[0]):
-            frame = frames[i].astype(np.float32) / 255.0
-            yield (frame, speeds[i].astype(np.float32)), actions[i].astype(np.float32)
+            frame = frames[i].astype(np.float32) # (120, 160, 18)
+            sub_frames = np.split(frame, 6, axis=-1) # 6 x (120, 160, 3)
+            sub_frames = [self.process_obs(f[np.newaxis, :]) for f in sub_frames]
+            seq = self.pad_buffers(sub_frames)
+            yield (seq, speeds[i].astype(np.float32)), actions[i].astype(np.float32)
 
     def create_datasets(self):
 
@@ -323,7 +335,7 @@ class BCTrainerSuper:
 
         self.dataset = (
             self.dataset
-            .shuffle(buffer_size=300)
+            .shuffle(buffer_size=150)
             .batch(self.batch_size)
             .prefetch(tf.data.AUTOTUNE)
         )
@@ -371,6 +383,6 @@ class BCTrainerSuper:
 
             if metrics["laps"] > self.best_laps:
                 self.best_laps = metrics["laps"]
-                self.driver.save_weights("checkpoints/best_bc_raw_frame.weights.h5", overwrite=True)
+                self.driver.save_weights(f"checkpoints/best_bc_{method}.weights.h5", overwrite=True)
 
-            self.driver.save_weights("checkpoints/latest_bc_raw_frame.weights.h5", overwrite=True)
+            self.driver.save_weights(f"checkpoints/latest_bc_{method}.weights.h5", overwrite=True)

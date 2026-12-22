@@ -1,16 +1,17 @@
 import tensorflow as tf
 
-def build_rl_driver(timesteps=6):
+def build_driver(timesteps=6, input_shape=(6, 64)):
 
-    vision_input = tf.keras.Input(shape=(120, 160, 3 * timesteps))
-    speed_input = tf.keras.Input(shape=(timesteps,), name="speeds")  # last `timesteps` speeds, normalized by max_speed
+    vision_input = tf.keras.Input(shape=input_shape)
+    speed_input = tf.keras.Input(shape=(timesteps,), name="speeds")
 
     speed_features = tf.keras.layers.Dense(32, activation="relu")(speed_input)
 
-    x = tf.keras.layers.Conv2D(32, (5,5), strides=2, padding='same', activation='relu')(vision_input)
-    x = tf.keras.layers.Conv2D(64, (5,5), strides=2, padding='same', activation='relu')(x)
-    x = tf.keras.layers.Conv2D(64, (3,3), strides=2, padding='same', activation='relu')(x)
-    encoder_out = tf.keras.layers.Conv2D(64, (3,3), strides=2, padding='same', activation='relu')(x)
+    # convolve over time, latent dims are the channels
+    x = tf.keras.layers.Conv1D(64, 3, padding="same", activation="relu")(vision_input)
+    encoder_out = tf.keras.layers.Conv1D(64, 3, padding="same", activation="relu")(x)
+
+    flattened = tf.keras.layers.Flatten()(encoder_out)
 
     flattened = tf.keras.layers.Flatten()(encoder_out)
 

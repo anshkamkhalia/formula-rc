@@ -37,7 +37,7 @@ def get_teleop():
 
 # make output directory
 os.makedirs("vae_data", exist_ok=True)
-os.makedirs("vae_data/sim", exist_ok=True)
+os.makedirs("vae_data/vae_sim", exist_ok=True)
 
 # conf stays the same
 conf = {
@@ -74,7 +74,7 @@ OPEN_DONKEY_CMD = ["open", "-a", "donkey_sim"]
 KILL_DONKEY_CMD = ["killall", "donkey_sim"]
 
 tracks = ["donkey-generated-track-v0"]
-n_laps_per_track = 1
+n_laps_per_track = 10
 
 for track in tracks:
 
@@ -103,4 +103,4 @@ for track in tracks:
     print(f"writing out {len(data)} images")
     for idx in range(len(data)):
         img = cv.cvtColor(data[idx], cv.COLOR_RGB2BGR)
-        cv.imwrite(f"vae_data/sim/{uuid.uuid1()}.png", img)
+        cv.imwrite(f"vae_data/vae_sim/{uuid.uuid1()}.jpeg", img)

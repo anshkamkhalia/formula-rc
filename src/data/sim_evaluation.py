@@ -6,8 +6,10 @@ import matplotlib.pyplot as plt
 from collections import deque
 import gym_donkeycar
 import gymnasium as gym
-from src.super.driver import build_rl_driver
+from src.super.driver import build_driver
+from src.super.latent_driver import build_latent_driver
 from src.data.OUNoise import OUSimulatedSmoothActuatorNoise
+from src.experiments.vae.vae.vae import VAE
 
 class SimEvaluator:
 
@@ -180,16 +182,18 @@ class SimEvaluator:
 
             for step in range(self.max_steps): # until crash
 
-                frame_tensor_input = tf.convert_to_tensor(np.concatenate(self.frame_buffer, axis=-1)[None], dtype=tf.float32)
+                # frame_tensor_input = tf.convert_to_tensor(np.concatenate(self.frame_buffer, axis=-1)[None], dtype=tf.float32)
+                frame_tensor_input = tf.convert_to_tensor(self.frame_buffer, dtype=tf.float32)
+                frame_tensor_input = frame_tensor_input[None, :]
                 speed_tensor_input = tf.convert_to_tensor(np.array(self.speed_buffer)[None], dtype=tf.float32)
                 steer, throttle = self._forward(frames=frame_tensor_input, speeds=speed_tensor_input) # returns as a list
                 
-                offset = self.disturbance.step(dt=1 / 60)
-                steer = float(np.clip(steer + offset[0], -1.0, 1.0))
-                throttle = float(np.clip(throttle + offset[1], 0.0, 1.0))
+                # offset = self.disturbance.step(dt=1 / 60)
+                # steer = float(np.clip(steer + offset[0], -1.0, 1.0))
+                # throttle = float(np.clip(throttle + offset[1], 0.0, 1.0))
 
-                # steer = float(np.clip(steer, -1.0, 1.0))
-                # throttle = float(np.clip(throttle, 0.0, 1.0))
+                steer = float(np.clip(steer, -1.0, 1.0))
+                throttle = float(np.clip(throttle, 0.0, 1.0))
 
                 # print(f"[{offset[0]}, {offset[1]}]")
 
@@ -226,7 +230,6 @@ class SimEvaluator:
             metrics["crashed"].append(crashed)
             metrics["speed"].append(episode_metrics["speed"])
 
-            # self.plot_metrics_per_episode(episode, episode_metrics)
             self.save_state(episode + 1, n_crashes, metrics)
 
         self.plot_avg_metrics(metrics)
@@ -236,19 +239,26 @@ if __name__ == "__main__":
     class Eval(SimEvaluator):
         def __init__(self, input_rep, n_episodes, model, max_cte, timesteps, input_shape):
             super().__init__(input_rep, n_episodes, model, max_cte, timesteps, input_shape)
-        def process_obs(self, obs):
-            return obs/255.0
+            self.vae = VAE()
+            self.vae((tf.zeros((2, 120, 160, 3)), tf.constant([0, 1])), training=False)
+            self.vae.load_weights("checkpoints/vae.weights.h5")
 
-    model = build_rl_driver()
-    model.load_weights("checkpoints/best_bc_raw_frame.weights.h5")
+        def process_obs(self, arr):
+            input_arr = np.asarray(arr, dtype=np.float32) / 255.0
+            input_arr = input_arr[np.newaxis, :]
+            mu = self.vae.encode(input_arr)[0]
+            return np.asarray(mu)[0]
+        
+    model = build_driver()
+    model.load_weights("checkpoints/best_bc_vae.weights.h5")
 
     evaluate = Eval(
-        input_rep="raw_frame",
+        input_rep="vae",
         n_episodes=20,
         model=model,
         max_cte=5.0,
         timesteps=6,
-        input_shape=(120,160,18),
+        input_shape=(6,64),
     )
 
     evaluate.eval()
