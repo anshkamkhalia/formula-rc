@@ -9,3 +9,4 @@
 /lane_seg_data
 /run
 /bc_data
+checkpoints/vae.weights.h5
