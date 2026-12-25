@@ -7,9 +7,8 @@ def build_driver(timesteps=6, input_shape=(6, 64)):
 
     speed_features = tf.keras.layers.Dense(32, activation="relu")(speed_input)
 
-    # convolve over time, latent dims are the channels
-    x = tf.keras.layers.Conv1D(64, 3, padding="same", activation="relu")(vision_input)
-    encoder_out = tf.keras.layers.Conv1D(64, 3, padding="same", activation="relu")(x)
+    x = tf.keras.layers.Conv2D(64, 3, padding="same", activation="relu")(vision_input)
+    encoder_out = tf.keras.layers.Conv2D(64, 3, padding="same", activation="relu")(x)
 
     flattened = tf.keras.layers.Flatten()(encoder_out)
 

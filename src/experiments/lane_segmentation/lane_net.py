@@ -1,43 +1,45 @@
-# uses shape 480x360 (keras needs 360x480x3)
+# input shape of 128x160 (resize from 120x160)
+# u net encoder
 
 import tensorflow as tf
 
-def conv_block(x, filters, dilation=1):
-    for _ in range(2):
-        x = tf.keras.layers.Conv2D(filters, 3, padding="same",
-                          dilation_rate=dilation, use_bias=False)(x)
-        x = tf.keras.layers.BatchNormalization()(x)
-        x = tf.keras.layers.ReLU()(x)
+def down_block(x):
+    x = tf.keras.layers.Conv2D(
+        64, (3, 3), activation="relu", strides=2, padding="same",
+    )(x)
+    x = tf.keras.layers.BatchNormalization()(x)
     return x
 
-def up_block(x, skip, filters):
-    x = tf.keras.layers.Conv2DTranspose(filters, 2, strides=2, padding="same")(x)
-    x = tf.keras.layers.Concatenate()([x, skip])
-    return conv_block(x, filters)
+def up_block(x):
+    x = tf.keras.layers.Conv2DTranspose(
+        64, (3, 3), activation="relu", strides=2, padding="same",
+    )(x)
+    x = tf.keras.layers.BatchNormalization()(x)
+    return x
 
-def build_lane_net(shape=(360, 480, 3)):
-    inputs = tf.keras.Input(shape=shape)
+def build_lane_net(input_shape=(128, 160, 3)):
+    inputs = tf.keras.Input(shape=input_shape)
 
-    # encoder
-    s1 = conv_block(inputs, 32) # 360x480
-    x = tf.keras.layers.MaxPooling2D()(s1)
-    
-    s2 = conv_block(x, 64) # 180x240
-    x = tf.keras.layers.MaxPooling2D()(s2)
+    # one downsample to (64, 80)
+    down1 = down_block(inputs)
 
-    s3 = conv_block(x, 128) # 90x120
-    x = tf.keras.layers.MaxPooling2D()(s3) # 45x60
+    # bottleneck conv (no further shrink)    
+    bottleneck = tf.keras.layers.Conv2D(
+        128, (3, 3), activation="relu", padding="same"
+    )(down1)
+    bottleneck = tf.keras.layers.BatchNormalization()(bottleneck)
 
-    # bottleneck (dilated convs see more of the road for context)
-    x = conv_block(x, 256)
-    x = conv_block(x, 256, dilation=2)
-    x = tf.keras.layers.Dropout(0.3)(x)
+    # skip connection at (64, 80)
+    skip1 = tf.keras.layers.Concatenate()([bottleneck, down1])
 
-    # decoder with skip connections
-    x = up_block(x, s3, 128) # 90x120
-    x = up_block(x, s2, 64) # 180x240
-    x = up_block(x, s1, 32) # 360x480
+    # upsample back
+    up1 = up_block(skip1)
 
-    # 1-channel binary mask
-    outputs = tf.keras.layers.Conv2D(1, 1, activation="sigmoid")(x)
-    return tf.keras.Model(inputs, outputs, name="lane_net")
+    # skip connection at (128, 160)
+    skip2 = tf.keras.layers.Concatenate()([up1, inputs])
+
+    # classification head
+    x = tf.keras.layers.Conv2D(64, (3, 3), activation="relu", padding="same")(skip2)
+    out_map = tf.keras.layers.Conv2D(1, (1, 1), activation=None, padding="same")(x)
+
+    return tf.keras.Model(inputs=inputs, outputs=out_map)

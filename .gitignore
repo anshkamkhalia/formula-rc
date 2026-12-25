@@ -10,3 +10,4 @@
 /run
 /bc_data
 checkpoints/vae.weights.h5
+scripts/lane_seg_annotator.py

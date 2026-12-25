@@ -8,6 +8,7 @@ import gymnasium as gym
 import gym_donkeycar
 import matplotlib.pyplot as plt
 import sys
+from tqdm import tqdm
 
 class BCTrainerSuper:
 
@@ -361,16 +362,20 @@ class BCTrainerSuper:
 
         stats = {"losses": []}
 
+        n_samples = np.load(f"{self.data_dir}/merged.npz")["actions"].shape[0]
+        n_batches = int(np.ceil(n_samples / self.batch_size))
+
         for epoch in range(self.epochs):
-            print(f"epoch {epoch+1}\n")
 
             # training
             total_loss, samples = 0.0, 0
-            for (frames, speeds), y in self.dataset:
+            pbar = tqdm(self.dataset, total=n_batches, desc=f"epoch {epoch+1}/{self.epochs}", unit="batch")
+            for (frames, speeds), y in pbar:
                 loss = self.train_step(frames, speeds, y)
                 n = int(y.shape[0])
                 total_loss += float(loss) * n
                 samples += n
+                pbar.set_postfix(loss=f"{total_loss / samples:.5f}")
 
             train_loss = total_loss / samples
             print(f"loss {train_loss:.5f}")
